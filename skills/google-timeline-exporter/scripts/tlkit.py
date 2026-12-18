@@ -21,7 +21,11 @@ import zipfile
 __all__ = ["Visit", "Trip", "Point", "Timeline", "TimelineError", "load", "parse_day", "fmt_km", "MODE_LABELS",
            "DRIVING_MODES", "haversine_m", "place_label", "maps_link"]
 
-MAX_JSON_BYTES = 2_000_000_000
+# json.loads needs about 8x the file size in memory, so larger files get killed in sandboxes without a word
+MAX_JSON_BYTES = 300_000_000
+TOO_BIG = ("is {mb:,} MB; files over 300 MB need more memory than this tool can count on. For old Takeout, pass the "
+           "Semantic Location History folder instead of Records.json (it has the visits and trips). For a phone "
+           "export, export again for a shorter date range if your phone offers one.")
 
 
 class TimelineError(Exception):
@@ -570,6 +574,9 @@ FORMAT_NAMES = {
 def _feed(raw, name, tl):
     try:
         data = json.loads(raw.decode("utf-8-sig") if isinstance(raw, bytes) else raw)
+    except MemoryError:
+        raise TimelineError(f"{os.path.basename(name)}: ran out of memory reading it. " +
+                            TOO_BIG.format(mb=len(raw) // 1_000_000).split("; ", 1)[1])
     except (UnicodeDecodeError, json.JSONDecodeError) as e:
         if name.lower().endswith(".json"):
             tl.warn(f"{name}: not valid JSON ({str(e)[:80]}). If the file was cut off, export it again.")
@@ -608,9 +615,15 @@ def load(paths, tz=None):
                 for f in sorted(files):
                     fp = os.path.join(root, f)
                     if _interesting(fp):
+                        if os.path.getsize(fp) > MAX_JSON_BYTES:
+                            tl.warn(f"{fp} " + TOO_BIG.format(mb=os.path.getsize(fp) // 1_000_000) + " Skipped.")
+                            continue
                         with open(fp, "rb") as fh:
                             found = _feed(fh.read(), fp, tl) or found
                     elif f.lower().endswith(".zip"):
+                        if not zipfile.is_zipfile(fp):
+                            tl.warn(f"{fp}: not a complete zip (the download may not have finished); skipped.")
+                            continue
                         found = _load_zip(fp, tl) or found
             if not found:
                 tl.warn(f"{p}: no Timeline or Location History files found in this folder.")
@@ -621,7 +634,7 @@ def load(paths, tz=None):
                         "export it from the phone (see references/getting-your-timeline.md).")
         else:
             if os.path.getsize(p) > MAX_JSON_BYTES:
-                raise TimelineError(f"{p} is over 2 GB; split it or pass a smaller export.")
+                raise TimelineError(f"{os.path.basename(p)} " + TOO_BIG.format(mb=os.path.getsize(p) // 1_000_000))
             with open(p, "rb") as fh:
                 raw = fh.read()
             if not _feed(raw, p, tl):
@@ -645,7 +658,7 @@ def _load_zip(path, tl):
             if info.is_dir() or not _interesting(info.filename):
                 continue
             if info.file_size > MAX_JSON_BYTES:
-                tl.warn(f"{info.filename}: over 2 GB, skipped.")
+                tl.warn(f"{info.filename} " + TOO_BIG.format(mb=info.file_size // 1_000_000) + " Skipped.")
                 continue
             low = info.filename.lower()
             if not any(k in low for k in ("location", "timeline", "records", "semantic")):
@@ -787,7 +800,12 @@ def tz_from_name(name):
     if not name:
         return None
     try:
-        from zoneinfo import ZoneInfo
+        from zoneinfo import ZoneInfo, available_timezones
+    except ImportError:
+        raise TimelineError("--tz needs Python 3.9 or newer.")
+    try:
         return ZoneInfo(name)
     except Exception:
+        if not available_timezones():  # Windows ships no time zone data; Python's tzdata package adds it
+            raise TimelineError("This Python has no time zone data (common on Windows). Run: pip install tzdata")
         raise TimelineError(f"Unknown time zone {name!r}. Use an IANA name like America/Chicago or Europe/Berlin.")
