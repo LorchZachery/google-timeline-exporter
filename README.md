@@ -1,6 +1,6 @@
 # Google Timeline Exporter: Google Maps Timeline to GPX, KML and Excel, Places Visited and Mileage Logs
 
-An open-source **AI agent skill** that opens your Google Maps Timeline export and turns it into files you can use. Give your AI assistant `Timeline.json` (Android), `location-history.json` (iPhone) or an old Google Takeout Location History zip and ask in plain words: convert my Google Timeline to GPX, show my 2025 trips in Google Earth, list every place I visited in Italy, how many miles did I drive last year, make a mileage log for my taxes.
+An open-source **AI agent skill for Claude, ChatGPT and Codex** that opens your Google Maps Timeline export and turns it into files you can use. Give your AI assistant `Timeline.json` (Android), `location-history.json` (iPhone) or an old Google Takeout Location History zip and ask in plain words: convert my Google Timeline to GPX, show my 2025 trips in Google Earth, list every place I visited in Italy, how many miles did I drive last year, make a mileage log for my taxes.
 
 Timeline exports are nested JSON in four different layouts, with no place names in the new ones, duplicate entries and coordinates written as text like `"39.7392°, -104.9903°"`. A chat assistant that converts one by hand drops trips, mixes up time zones and invents distances. This skill gives it **tested Python scripts** that read every format, report exactly what they found, and write real GPX, KML, GeoJSON, CSV and Excel files.
 
