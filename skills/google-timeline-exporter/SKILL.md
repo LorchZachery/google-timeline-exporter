@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library. Works offline; no account, no upload, no API key.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Google Timeline Exporter

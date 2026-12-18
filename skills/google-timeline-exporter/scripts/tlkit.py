@@ -807,5 +807,5 @@ def tz_from_name(name):
         return ZoneInfo(name)
     except Exception:
         if not available_timezones():  # Windows ships no time zone data; Python's tzdata package adds it
-            raise TimelineError("This Python has no time zone data (common on Windows). Run: pip install tzdata")
+            raise TimelineError("This Python has no time zone data (common on Windows). Install the tzdata package from PyPI")
         raise TimelineError(f"Unknown time zone {name!r}. Use an IANA name like America/Chicago or Europe/Berlin.")
