@@ -199,20 +199,24 @@ def build(a):
     modes = parse_modes(a.mode) or None
     after, before = (parse_day(a.after) if a.after else None), (parse_day(a.before) if a.before else None)
     if a.day:
+        if a.after or a.before:
+            raise TimelineError("--day picks one day; leave out --from/--until, or drop --day.")
         after = before = parse_day(a.day)
     check_range(after, before)
-    bad = {w for w in a.what.split(",") if w.strip()} - {"all", "visits", "trips", "points"}
+    asked = {w.strip().lower() for w in a.what.split(",") if w.strip()} or {"all"}
+    bad = asked - {"all", "visits", "trips", "points"}
     if bad:
         raise TimelineError(f"Unknown --what {', '.join(sorted(bad))}. Use visits, trips, points or a comma list.")
+    only_all = asked == {"all"}
     first, last = tl.first_last()
     tl.filter(after, before, modes, tz)
-    what = set(a.what.split(",")) if a.what != "all" else {"visits", "trips"}
-    if a.what == "all" and not tl.visits and not tl.trips:
+    what = (asked - {"all"}) | ({"visits", "trips"} if "all" in asked else set())
+    if only_all and not tl.visits and not tl.trips:
         what = {"points"}
     visits = tl.visits if "visits" in what else []
     trips = tl.trips if "trips" in what else []
     points = tl.points if "points" in what else []
-    if modes and a.what == "all":
+    if modes and only_all:
         visits = []  # --mode asks for trips; add --what visits,trips to keep visits too
     if not (visits or trips or points):
         span = f" The file covers {first:%Y-%m-%d} to {last:%Y-%m-%d}." if first else " The file has no visits, trips or points."
@@ -301,8 +305,9 @@ def build(a):
                 write_csv(path, h, rows)
                 written.append({"path": path, kind: len(items), "bytes": os.path.getsize(path)})
     warnings = list(tl.warnings) + tl.item_warnings()
-    if a.to == "kml" and split == "none" and len(visits) + len(trips) + len(points) > MYMAPS_LIMIT:
-        warnings.append(f"{len(visits) + len(trips):,} placemarks: Google My Maps imports at most {MYMAPS_LIMIT:,} "
+    placemarks = len(visits) + len(trips) + len({local(p.time, tz).date() for p in points})
+    if a.to == "kml" and split == "none" and placemarks > MYMAPS_LIMIT:
+        warnings.append(f"{placemarks:,} placemarks: Google My Maps imports at most {MYMAPS_LIMIT:,} "
                         "per layer and 5 MB per file. Google Earth opens it fine; for My Maps use --split month.")
     if a.to == "gpx" and any(w["bytes"] > 25_000_000 for w in written):
         warnings.append("A GPX file is over 25 MB; many apps reject that. Use --split month or --split day.")
@@ -373,6 +378,9 @@ def main(argv=None):
         r = build(a)
     except TimelineError as e:
         print(f"Error: {e}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"Error: can't read or write {e.filename or 'a file'} ({e.strerror or e}).", file=sys.stderr)
         return 1
     if a.json:
         print(json.dumps(r, indent=2, default=str, ensure_ascii=False))

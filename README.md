@@ -37,10 +37,12 @@ A **Google Timeline exporter**, **Timeline JSON to GPX converter**, **location h
 ```text
 **Done:** mileage log with 10 drives written to `mileage-2026.xlsx`
 
+| | |
+|---|---|
 | Dates | 2026-03-06 to 2026-07-15 |
 | Drives | 10 |
-| Total distance | 51.7 mi |
-| Value if every drive were business | $37.89 (IRS standard business rates: 0.725, 0.76 per mile) |
+| Total distance | 51.8 mi |
+| Value if every drive were business | $37.99 (IRS standard business rates: 0.725, 0.76 per mile) |
 | Home-to-work commutes (marked in Notes) | 2 |
 | Short stops joined into one drive | 1 |
 

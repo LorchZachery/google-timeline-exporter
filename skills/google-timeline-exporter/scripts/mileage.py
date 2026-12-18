@@ -13,6 +13,7 @@ valid with the business purpose written down. The IRS standard rate for the driv
 This is a record-keeping aid, not tax advice.
 """
 import argparse
+import bisect
 import collections
 import datetime as dt
 import json
@@ -21,8 +22,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works with python3 -I too
-from tablekit import write_csv, write_xlsx
-from tlkit import (DRIVING_MODES, MODE_LABELS, Names, TimelineError, Trip, _utc, check_range, haversine_m, load,
+from tablekit import Formula, write_csv, write_xlsx
+from tlkit import (DRIVING_MODES, HOME_TYPES, MODE_LABELS, Names, TimelineError, Trip, _utc, check_range, haversine_m, load,
                    local, parse_day, parse_modes, place_label, plural, tz_from_name)
 
 # IRS standard mileage rates, dollars per mile: (first day, business, medical/moving, charity)
@@ -70,10 +71,34 @@ def _join_stops(trips, minutes):
     return out, merged
 
 
-def _endpoint_label(tl, names, lat, lon, when, before, tz):
+class _VisitIndex:
+    """Visits sorted by end time and by start time, so each drive looks only at visits within 45 minutes."""
+
+    def __init__(self, visits):
+        self.by = {}
+        for before in (True, False):
+            vs = sorted(visits, key=lambda v: _utc(v.end if before else v.start))
+            self.by[before] = ([_utc(v.end if before else v.start) for v in vs], vs)
+
+    def near(self, when, before, window=dt.timedelta(minutes=45)):
+        keys, vs = self.by[before]
+        w = _utc(when)
+        return vs[bisect.bisect_left(keys, w - window):bisect.bisect_right(keys, w + window)]
+
+
+def _kind(v, frequent, label):
+    """'Home', 'Work' or '' for a drive end, from Google's own place type, so it survives the user's names."""
+    if v is not None:
+        k = HOME_TYPES.get(v.semantic) or (frequent or {}).get(v.place_id, "")
+        if k in ("Home", "Work"):
+            return k
+    return label if label in ("Home", "Work") else ""
+
+
+def _endpoint_label(tl, names, lat, lon, when, before, tz, index=None):
     """Label of the visit next to a trip end: the one ending at the trip start, or starting at the trip end."""
     best = None
-    for v in tl.visits:
+    for v in (index or _VisitIndex(tl.visits)).near(when, before):
         edge = v.end if before else v.start
         gap = abs((_utc(edge) - _utc(when)).total_seconds())
         if gap > 45 * 60:
@@ -112,6 +137,7 @@ def build(a):
     min_m = (a.min_miles or 0) * (MI if a.unit == "mi" else 1000)
     rows, warnings = [], list(tl.warnings) + tl.item_warnings()
     skipped_short = skipped_weekend = 0
+    index = _VisitIndex(tl.visits)
     for t in trips:
         s, e = local(t.start, tz), local(t.end, tz)
         if (t.distance_m or 0) < min_m:
@@ -120,11 +146,11 @@ def build(a):
         if a.weekdays and s.weekday() >= 5:
             skipped_weekend += 1
             continue
-        frm, fv = _endpoint_label(tl, names, t.slat, t.slon, t.start, True, tz)
-        to, tv = _endpoint_label(tl, names, t.elat, t.elon, t.end, False, tz)
+        frm, fv = _endpoint_label(tl, names, t.slat, t.slon, t.start, True, tz, index)
+        to, tv = _endpoint_label(tl, names, t.elat, t.elon, t.end, False, tz, index)
         dist = (t.distance_m or 0) / unit_m
         notes = []
-        kinds = {frm, to}
+        kinds = {_kind(fv, tl.frequent_places, frm), _kind(tv, tl.frequent_places, to)}
         if kinds == {"Home", "Work"}:
             notes.append("Commute (home to a regular workplace is usually not deductible)")
         if t.distance_source in ("straight line", "path", "mixed"):
@@ -178,10 +204,14 @@ def build(a):
     if out.lower().endswith(".csv"):
         write_csv(out, headers, data)
     else:
-        total_row = ["Total", "", "", "", plural(len(rows), "drive"), "", total, "", "", "", "",
-                     round(sum(r["value"] or 0 for r in rows), 2), "", "", ""]
+        n = len(data) + 1  # last data row; formulas follow rows the user deletes
+        total_row = ["Total", "", "", "", Formula(f'COUNT(A2:A{n})&" drives"', plural(len(rows), "drive")), "",
+                     Formula(f"SUM(G2:G{n})", total), "", "", "", "",
+                     Formula(f"SUM(L2:L{n})", round(sum(r["value"] or 0 for r in rows), 2)), "", "", ""]
         summary = [[k, v[0], round(v[1], 1), round(v[2], 2)] for k, v in months.items()]
-        summary.append(["Total", len(rows), total, round(sum(v[2] for v in months.values()), 2)])
+        m = len(summary) + 1
+        summary.append(["Total", Formula(f"SUM(B2:B{m})", len(rows)), Formula(f"SUM(C2:C{m})", total),
+                        Formula(f"SUM(D2:D{m})", round(sum(v[2] for v in months.values()), 2))])
         route_rows = [[f, t, n] for (f, t), n in routes.most_common(50)]
         about = [["Made from", ", ".join(os.path.basename(x) for x in a.inputs)],
                  ["Dates", f"{rows[0]['date']} to {rows[-1]['date']}"],
@@ -193,9 +223,9 @@ def build(a):
                  ["Distances", "Google's own route distances from Timeline; rows marked in Notes were estimated."],
                  ["Not tax advice", "Check with a tax professional for what you can deduct."]]
         write_xlsx(out, [("Mileage log", headers, data + [total_row],
-                          [11, 5, 8, 8, 28, 28, 8, 30, 10, 34, 10, 12, 20, 20, 8], [len(data) + 1]),
+                          [11, 5, 8, 8, 28, 28, 8, 30, 10, 34, 10, 12, 20, 20, 8], [len(data) + 1], 1),
                          ("By month", ["Month", "Drives", U, vlabel], summary, [10, 8, 10, 14],
-                          [len(summary)]),
+                          [len(summary)], 1),
                          ("Frequent routes", ["From", "To", "Drives"], route_rows, [30, 30, 8]),
                          ("About", ["Item", "Detail"], about, [16, 100])])
     return {"output": out, "drives": len(rows), "distance": total, "unit": a.unit, "rate_type": a.rate_type,
@@ -278,6 +308,9 @@ def main(argv=None):
         r = build(a)
     except TimelineError as e:
         print(f"Error: {e}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"Error: can't read or write {e.filename or 'a file'} ({e.strerror or e}).", file=sys.stderr)
         return 1
     print(json.dumps(r, indent=2, default=str) if a.json else to_markdown(r))
     return 0

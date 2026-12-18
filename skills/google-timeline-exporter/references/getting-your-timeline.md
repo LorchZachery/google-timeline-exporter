@@ -43,5 +43,5 @@ Pass the whole zip; the scripts read it without unpacking. Keep the zip: it's th
 
 - **Export option missing**: update Google Maps; Timeline must have been on (Settings > Location > Timeline).
 - **Only the last few months**: Timeline's auto-delete setting (3, 18 or 36 months) removed older data. Nothing can bring it back.
-- **The file is huge**: fine. Use `--from/--until` or `--split month` for the outputs.
+- **The file is huge**: files up to 300 MB work (reading one takes about 8 times its size in memory). Use `--from/--until` or `--split month` for the outputs. Over 300 MB the scripts stop with a message: for old Takeout, pass the `Semantic Location History` folder instead of `Records.json`.
 - **"Not valid JSON"**: the copy was cut off. Export again and copy the file whole.

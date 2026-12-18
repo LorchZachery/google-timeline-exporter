@@ -169,6 +169,9 @@ def main(argv=None):
     except TimelineError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
+    except OSError as e:
+        print(f"Error: can't read or write {e.filename or 'a file'} ({e.strerror or e}).", file=sys.stderr)
+        return 1
     print(json.dumps(r, indent=2, ensure_ascii=False) if a.json else to_markdown(r, a.unit))
     return 0
 

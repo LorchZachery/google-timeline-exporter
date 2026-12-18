@@ -273,8 +273,6 @@ class TestSkillMd(unittest.TestCase):
             self.assertEqual(code, 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 def _tmpjson(obj, name="x.json"):
@@ -411,3 +409,112 @@ class TestRealInputFixes(unittest.TestCase):
         p = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "info.py"), fx("Timeline.json")],
                            capture_output=True, text=True, cwd=tempfile.gettempdir())
         self.assertEqual(p.returncode, 0, p.stderr)
+
+
+class TestPonytailFixes(unittest.TestCase):
+    """Regression tests for the ponytail review and audit findings."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def test_commute_still_flagged_with_own_place_names(self):
+        names = os.path.join(self.d, "names.csv")
+        with open(names, "w") as f:
+            f.write("name,place_id,lat,lon\nMy house,ChIJhome0000000000000000001,,\n"
+                    "Main office,ChIJwork0000000000000000002,,\n")
+        code, so, err = run("mileage.py", fx("Timeline.json"), "--year", "2026", "--names", names,
+                            "-o", os.path.join(self.d, "m.csv"), "--json")
+        self.assertEqual(code, 0, err)
+        r = json.loads(so)
+        self.assertEqual(r["commute_rows"], 2)
+        self.assertIn("Main office", {x["to"] for x in r["top_routes"]} | {x["from"] for x in r["top_routes"]})
+
+    def test_visit_index_matches_full_scan(self):
+        tl = tlkit.load(fx("Timeline.json"))
+        idx = mileage._VisitIndex(tl.visits)
+        for t in tl.trips:
+            for when, before in ((t.start, True), (t.end, False)):
+                window = [v for v in tl.visits if abs((tlkit._utc(v.end if before else v.start) - tlkit._utc(when))
+                                                      .total_seconds()) <= 45 * 60]
+                self.assertEqual(sorted(map(id, idx.near(when, before))), sorted(map(id, window)))
+
+    def test_join_stops(self):
+        T = tlkit.Trip
+        a = dt.datetime(2026, 3, 2, 8, 0, tzinfo=dt.timezone.utc)
+        t1 = T(a, a + dt.timedelta(minutes=20), 39.70, -104.90, 39.71, -104.91, 10000, "driving")
+        t2 = T(a + dt.timedelta(minutes=24), a + dt.timedelta(minutes=40), 39.7101, -104.9101, 39.80, -104.95, 5000,
+               "driving")
+        t3 = T(a + dt.timedelta(hours=3), a + dt.timedelta(hours=4), 39.80, -104.95, 39.70, -104.90, 7000, "driving")
+        out, merged = mileage._join_stops([t1, t2, t3], 5)
+        self.assertEqual((len(out), merged), (2, 1))
+        self.assertEqual(out[0].distance_m, 15000)
+        self.assertEqual(mileage._join_stops([t1, t2, t3], 0)[1], 0)
+
+    def test_csv_guard_keeps_coordinates_plain(self):
+        import tablekit
+        self.assertEqual(tablekit._csv_text("-33.86000, 151.20000"), "-33.86000, 151.20000")
+        self.assertEqual(tablekit._csv_text("-12.5"), "-12.5")
+        self.assertEqual(tablekit._csv_text("=HYPERLINK(1)"), "'=HYPERLINK(1)")
+        self.assertEqual(tablekit._csv_text("-2+3"), "'-2+3")
+        self.assertEqual(tablekit._csv_text("@SUM(A1)"), "'@SUM(A1)")
+
+    def test_xlsx_totals_are_formulas_outside_filter(self):
+        out = os.path.join(self.d, "m.xlsx")
+        code, so, err = run("mileage.py", fx("Timeline.json"), "--year", "2026", "-o", out, "--json")
+        self.assertEqual(code, 0, err)
+        n = json.loads(so)["drives"]
+        z = zipfile.ZipFile(out)
+        sheet = z.read("xl/worksheets/sheet1.xml").decode()
+        self.assertIn(f"<f>SUM(G2:G{n + 1})</f>", sheet)
+        self.assertIn(f'<autoFilter ref="A1:O{n + 1}"/>', sheet)
+        self.assertIn(f"$A$1:$O${n + 1}<", z.read("xl/workbook.xml").decode())
+
+    def test_xlsx_sheet_name_apostrophe(self):
+        import tablekit
+        p = os.path.join(self.d, "a.xlsx")
+        tablekit.write_xlsx(p, [("Don't", ["a"], [[1]])])
+        self.assertIn("'Don''t'!", zipfile.ZipFile(p).read("xl/workbook.xml").decode())
+
+    def test_what_with_spaces_and_all_plus_points(self):
+        code, so, err = run("export.py", fx("Timeline.json"), "--to", "csv", "--what", "visits, trips",
+                            "-o", os.path.join(self.d, "a.csv"), "--json")
+        self.assertEqual(code, 0, err)
+        code, so, err = run("export.py", fx("Timeline.json"), "--to", "gpx", "--what", "all,points",
+                            "-o", os.path.join(self.d, "b.gpx"), "--json")
+        self.assertEqual(code, 0, err)
+        r = json.loads(so)
+        self.assertTrue(r["visits"] and r["trips"] and r["points"])
+
+    def test_day_with_range_is_an_error(self):
+        code, _, err = run("export.py", fx("Timeline.json"), "--day", "2026-03-02", "--from", "2026-03-01",
+                           "-o", os.path.join(self.d, "x.gpx"))
+        self.assertEqual(code, 1)
+        self.assertIn("--day", err)
+
+    def test_broken_zip_in_folder_and_unwritable_output(self):
+        with open(os.path.join(self.d, "takeout-half.zip"), "wb") as f:
+            f.write(b"PK\x03\x04 half a download")
+        with open(fx("Timeline.json"), "rb") as src, open(os.path.join(self.d, "Timeline.json"), "wb") as dst:
+            dst.write(src.read())
+        code, so, err = run("info.py", self.d, "--json")
+        self.assertEqual(code, 0, err)
+        self.assertIn("not a complete zip", so)
+        blocker = os.path.join(self.d, "file")
+        open(blocker, "w").close()
+        code, _, err = run("mileage.py", fx("Timeline.json"), "-o", os.path.join(blocker, "sub", "m.xlsx"))
+        self.assertEqual(code, 1)
+        self.assertNotIn("Traceback", err)
+
+    def test_too_big_file_has_clear_error(self):
+        old = tlkit.MAX_JSON_BYTES
+        tlkit.MAX_JSON_BYTES = 100
+        try:
+            with self.assertRaises(tlkit.TimelineError) as cm:
+                tlkit.load(fx("Timeline.json"))
+            self.assertIn("Semantic Location History", str(cm.exception))
+        finally:
+            tlkit.MAX_JSON_BYTES = old
+
+
+if __name__ == "__main__":
+    unittest.main()

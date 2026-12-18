@@ -9,7 +9,7 @@ import datetime as dt
 import re
 import zipfile
 
-__all__ = ["write_csv", "write_xlsx"]
+__all__ = ["Formula", "write_csv", "write_xlsx"]
 
 
 def write_csv(path, headers, rows, bom=True):
@@ -34,7 +34,8 @@ def _csv_text(v):
         return f"{v:.6g}" if abs(v) < 1e15 else str(v)
     s = str(v)
     # keep spreadsheet apps from running text that starts like a formula
-    if s[:1] in ("=", "+", "@", "\t", "\r") or (s[:1] == "-" and not re.fullmatch(r"-\d+(\.\d+)?", s)):
+    if s[:1] in ("=", "+", "@", "\t", "\r") or (s[:1] == "-" and not re.fullmatch(
+            r"-\d+(\.\d+)?(, ?-?\d+(\.\d+)?)?", s)):  # numbers and "lat, lon" pairs are safe
         return "'" + s
     return s
 
@@ -82,7 +83,16 @@ _STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
            '</styleSheet>')
 
 
-def _sheet_xml(headers, rows, widths, bold_rows=()):
+class Formula(str):
+    """A cell formula (without '='), with the value to show before the app recalculates."""
+
+    def __new__(cls, text, value=None):
+        f = super().__new__(cls, text)
+        f.value = value
+        return f
+
+
+def _sheet_xml(headers, rows, widths, bold_rows=(), tail=0):
     out = []
     for ri, r in enumerate([headers] + list(rows), 1):
         cells = []
@@ -91,7 +101,11 @@ def _sheet_xml(headers, rows, widths, bold_rows=()):
             ref = f"{_col_letter(ci)}{ri}"
             if v is None or v == "":
                 continue
-            if isinstance(v, bool):
+            if isinstance(v, Formula):
+                st = ' s="5"' if bold else ""
+                cached = f"<v>{v.value}</v>" if v.value is not None else ""
+                cells.append(f'<c r="{ref}"{st}><f>{_xml(v)}</f>{cached}</c>')
+            elif isinstance(v, bool):
                 cells.append(f'<c r="{ref}" t="b"><v>{int(v)}</v></c>')
             elif isinstance(v, (int, float)):
                 st = ' s="5"' if bold else ""
@@ -110,7 +124,7 @@ def _sheet_xml(headers, rows, widths, bold_rows=()):
     ncol = max(1, len(headers))
     widths = list(widths or []) + [14] * (ncol - len(widths or []))
     cols = "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>' for i, w in enumerate(widths[:ncol]))
-    last = f"{_col_letter(ncol - 1)}{len(rows) + 1}"
+    last = f"{_col_letter(ncol - 1)}{len(rows) + 1 - tail}"  # total rows stay out of the filter
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
             '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
@@ -120,28 +134,30 @@ def _sheet_xml(headers, rows, widths, bold_rows=()):
 
 
 def write_xlsx(path, sheets):
-    """sheets: list of (name, headers, rows[, widths[, bold_row_indexes]]). Row index 1 = first data row."""
+    """sheets: list of (name, headers, rows[, widths[, bold_row_indexes[, tail]]]). Row index 1 = first data row.
+    tail = how many rows at the end (totals) to keep out of the filter range."""
     names, seen = [], set()
     parts = []
     for i, sh in enumerate(sheets, 1):
         name, headers, rows = sh[0], sh[1], sh[2]
         widths = sh[3] if len(sh) > 3 else None
         bold = sh[4] if len(sh) > 4 else ()
+        tail = sh[5] if len(sh) > 5 else 0
         clean = re.sub(r"[\[\]:*?/\\]", "", str(name))[:31] or f"Sheet{i}"
         while clean.lower() in seen:
             clean = (clean[:28] + f" {i}")[:31]
         seen.add(clean.lower())
-        xml, ncol = _sheet_xml(headers, rows, widths, set(bold))
-        names.append((clean, ncol, len(rows)))
+        xml, ncol = _sheet_xml(headers, rows, widths, set(bold), tail)
+        names.append((clean, ncol, len(rows) - tail))
         parts.append(xml)
     sheets_xml = "".join(f'<sheet name="{_xml(n)}" sheetId="{i}" r:id="rId{i}"/>' for i, (n, _, _) in enumerate(names, 1))
     defined = "".join(
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="{i}" hidden="1">'
-        f"'{_xml(n)}'!$A$1:${_col_letter(c - 1)}${r + 1}</definedName>" for i, (n, c, r) in enumerate(names))
+        f"'{_xml(n.replace(chr(39), chr(39) * 2))}'!$A$1:${_col_letter(c - 1)}${r + 1}</definedName>" for i, (n, c, r) in enumerate(names))
     workbook = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
                 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-                f'<sheets>{sheets_xml}</sheets><definedNames>{defined}</definedNames></workbook>')
+                f'<sheets>{sheets_xml}</sheets><definedNames>{defined}</definedNames><calcPr fullCalcOnLoad="1"/></workbook>')
     overrides = "".join(
         f'<Override PartName="/xl/worksheets/sheet{i}.xml" '
         'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
