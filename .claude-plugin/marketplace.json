@@ -1,0 +1,18 @@
+{
+  "name": "google-timeline-exporter",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "Google Maps Timeline exporter skill: Timeline.json and location-history.json to GPX, KML, CSV and Excel, places visited, and IRS mileage logs from your drives."
+  },
+  "plugins": [
+    {
+      "name": "google-timeline-exporter",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Convert Google Maps Timeline exports (Android, iPhone, old Takeout) to GPX, KML, GeoJSON, CSV and Excel, list places and trips, and build a mileage log with the IRS rate for each drive date."
+    }
+  ]
+}

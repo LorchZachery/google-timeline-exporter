@@ -1,0 +1,219 @@
+{
+  "locations": [
+    {
+      "latitudeE7": 397400000,
+      "longitudeE7": -1049900000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401634800000"
+    },
+    {
+      "latitudeE7": 397410000,
+      "longitudeE7": -1049895000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:02:00.000Z"
+    },
+    {
+      "latitudeE7": 397420000,
+      "longitudeE7": -1049890000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401635040000"
+    },
+    {
+      "latitudeE7": 397430000,
+      "longitudeE7": -1049885000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:06:00.000Z"
+    },
+    {
+      "latitudeE7": 397440000,
+      "longitudeE7": -1049880000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401635280000"
+    },
+    {
+      "latitudeE7": 397450000,
+      "longitudeE7": 3245092296,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:10:00.000Z"
+    },
+    {
+      "latitudeE7": 397460000,
+      "longitudeE7": -1049870000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401635520000"
+    },
+    {
+      "latitudeE7": 397470000,
+      "longitudeE7": -1049865000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:14:00.000Z"
+    },
+    {
+      "latitudeE7": 397480000,
+      "longitudeE7": -1049860000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401635760000"
+    },
+    {
+      "latitudeE7": 397490000,
+      "longitudeE7": -1049855000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:18:00.000Z"
+    },
+    {
+      "latitudeE7": 397500000,
+      "longitudeE7": -1049850000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401636000000"
+    },
+    {
+      "latitudeE7": 397510000,
+      "longitudeE7": -1049845000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:22:00.000Z"
+    },
+    {
+      "latitudeE7": 397520000,
+      "longitudeE7": -1049840000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401636240000"
+    },
+    {
+      "latitudeE7": 397530000,
+      "longitudeE7": -1049835000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:26:00.000Z"
+    },
+    {
+      "latitudeE7": 397540000,
+      "longitudeE7": -1049830000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401636480000"
+    },
+    {
+      "latitudeE7": 397550000,
+      "longitudeE7": -1049825000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:30:00.000Z"
+    },
+    {
+      "latitudeE7": 397560000,
+      "longitudeE7": -1049820000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401636720000"
+    },
+    {
+      "latitudeE7": 397570000,
+      "longitudeE7": -1049815000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:34:00.000Z"
+    },
+    {
+      "latitudeE7": 397580000,
+      "longitudeE7": -1049810000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401636960000"
+    },
+    {
+      "latitudeE7": 397590000,
+      "longitudeE7": -1049805000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:38:00.000Z"
+    },
+    {
+      "latitudeE7": 397600000,
+      "longitudeE7": -1049800000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401637200000"
+    },
+    {
+      "latitudeE7": 397610000,
+      "longitudeE7": -1049795000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:42:00.000Z"
+    },
+    {
+      "latitudeE7": 397620000,
+      "longitudeE7": -1049790000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401637440000"
+    },
+    {
+      "latitudeE7": 397630000,
+      "longitudeE7": -1049785000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:46:00.000Z"
+    },
+    {
+      "latitudeE7": 397640000,
+      "longitudeE7": -1049780000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401637680000"
+    },
+    {
+      "latitudeE7": 397650000,
+      "longitudeE7": -1049775000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:50:00.000Z"
+    },
+    {
+      "latitudeE7": 397660000,
+      "longitudeE7": -1049770000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401637920000"
+    },
+    {
+      "latitudeE7": 397670000,
+      "longitudeE7": -1049765000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:54:00.000Z"
+    },
+    {
+      "latitudeE7": 397680000,
+      "longitudeE7": -1049760000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestampMs": "1401638160000"
+    },
+    {
+      "latitudeE7": 397690000,
+      "longitudeE7": -1049755000,
+      "accuracy": 10,
+      "source": "GPS",
+      "timestamp": "2014-06-01T15:58:00.000Z"
+    },
+    {
+      "latitudeE7": 0,
+      "longitudeE7": 0,
+      "timestamp": "2014-06-01T16:30:00Z"
+    }
+  ]
+}

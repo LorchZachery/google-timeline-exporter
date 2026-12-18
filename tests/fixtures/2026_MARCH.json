@@ -1,0 +1,632 @@
+{
+  "timelineObjects": [
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T07:00:00.000Z",
+          "endTimestamp": "2026-03-06T15:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "endLocation": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T15:00:00.000Z",
+          "endTimestamp": "2026-03-06T15:19:48.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397467667,
+              "lngE7": -1049916000,
+              "timestamp": "2026-03-06T15:03:00.000Z"
+            },
+            {
+              "latE7": 397503333,
+              "lngE7": -1049929000,
+              "timestamp": "2026-03-06T15:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 2400
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000,
+          "placeId": "ChIJwork0000000000000000002",
+          "address": "1701 Wynkoop St, Denver, CO 80202, USA",
+          "name": "Union Station",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T15:19:48.000Z",
+          "endTimestamp": "2026-03-06T17:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000
+        },
+        "endLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T17:00:00.000Z",
+          "endTimestamp": "2026-03-06T17:24:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397319333,
+              "lngE7": -1049834333,
+              "timestamp": "2026-03-06T17:03:00.000Z"
+            },
+            {
+              "latE7": 397039667,
+              "lngE7": -1049726667,
+              "timestamp": "2026-03-06T17:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 11800
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000,
+          "placeId": "ChIJclnt0000000000000000003",
+          "address": "2199 S University Blvd, Denver, CO 80208, USA",
+          "name": "University of Denver",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T17:24:00.000Z",
+          "endTimestamp": "2026-03-06T19:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "endLocation": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T19:00:00.000Z",
+          "endTimestamp": "2026-03-06T19:27:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397059667,
+              "lngE7": -1049726667,
+              "timestamp": "2026-03-06T19:03:00.000Z"
+            },
+            {
+              "latE7": 397299333,
+              "lngE7": -1049834333,
+              "timestamp": "2026-03-06T19:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 12100
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000,
+          "placeId": "ChIJwork0000000000000000002",
+          "address": "1701 Wynkoop St, Denver, CO 80202, USA",
+          "name": "Union Station",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-06T19:27:00.000Z",
+          "endTimestamp": "2026-03-07T00:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397559000,
+          "longitudeE7": -1049942000
+        },
+        "endLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T00:00:00.000Z",
+          "endTimestamp": "2026-03-07T00:18:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397523333,
+              "lngE7": -1049929000,
+              "timestamp": "2026-03-07T00:03:00.000Z"
+            },
+            {
+              "latE7": 397447667,
+              "lngE7": -1049916000,
+              "timestamp": "2026-03-07T00:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 2500
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T00:18:00.000Z",
+          "endTimestamp": "2026-03-07T06:59:24.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T07:00:00.000Z",
+          "endTimestamp": "2026-03-07T16:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "endLocation": {
+          "latitudeE7": 397487000,
+          "longitudeE7": -1049502000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T16:00:00.000Z",
+          "endTimestamp": "2026-03-07T16:36:00.000Z"
+        },
+        "activityType": "WALKING",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397443667,
+              "lngE7": -1049769333,
+              "timestamp": "2026-03-07T16:03:00.000Z"
+            },
+            {
+              "latE7": 397455333,
+              "lngE7": -1049635667,
+              "timestamp": "2026-03-07T16:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 3900
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397487000,
+          "longitudeE7": -1049502000,
+          "placeId": "ChIJpark0000000000000000005",
+          "address": "Denver, CO, USA",
+          "name": "City Park",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T16:36:00.000Z",
+          "endTimestamp": "2026-03-07T18:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397487000,
+          "longitudeE7": -1049502000
+        },
+        "endLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T18:00:00.000Z",
+          "endTimestamp": "2026-03-07T18:36:00.000Z"
+        },
+        "activityType": "WALKING",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397475333,
+              "lngE7": -1049635667,
+              "timestamp": "2026-03-07T18:03:00.000Z"
+            },
+            {
+              "latE7": 397423667,
+              "lngE7": -1049769333,
+              "timestamp": "2026-03-07T18:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 3950
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T18:36:00.000Z",
+          "endTimestamp": "2026-03-07T21:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "endLocation": {
+          "latitudeE7": 397100000,
+          "longitudeE7": -1049800000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T21:00:00.000Z",
+          "endTimestamp": "2026-03-07T21:12:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397314667,
+              "lngE7": -1049868667,
+              "timestamp": "2026-03-07T21:03:00.000Z"
+            },
+            {
+              "latE7": 397197333,
+              "lngE7": -1049834333,
+              "timestamp": "2026-03-07T21:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 3600
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397100000,
+          "longitudeE7": -1049800000,
+          "placeId": "ChIJgas00000000000000000004",
+          "address": "",
+          "name": "Gas station",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T21:12:00.000Z",
+          "endTimestamp": "2026-03-07T21:16:12.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397100000,
+          "longitudeE7": -1049800000
+        },
+        "endLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T21:16:12.000Z",
+          "endTimestamp": "2026-03-07T21:30:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397013333,
+              "lngE7": -1049739667,
+              "timestamp": "2026-03-07T21:19:12.000Z"
+            },
+            {
+              "latE7": 396886667,
+              "lngE7": -1049679333,
+              "timestamp": "2026-03-07T21:22:12.000Z"
+            }
+          ]
+        },
+        "distance": 4100
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000,
+          "placeId": "ChIJclnt0000000000000000003",
+          "address": "2199 S University Blvd, Denver, CO 80208, USA",
+          "name": "University of Denver",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T21:30:00.000Z",
+          "endTimestamp": "2026-03-07T23:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "endLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T23:00:00.000Z",
+          "endTimestamp": "2026-03-07T23:24:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397004000,
+              "lngE7": -1049713667,
+              "timestamp": "2026-03-07T23:03:00.000Z"
+            },
+            {
+              "latE7": 397188000,
+              "lngE7": -1049808333,
+              "timestamp": "2026-03-07T23:06:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-07T23:24:00.000Z",
+          "endTimestamp": "2026-03-08T06:59:24.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-09T06:00:00.000Z",
+          "endTimestamp": "2026-03-09T14:30:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "endLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-09T14:30:00.000Z",
+          "endTimestamp": "2026-03-09T14:54:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397208000,
+              "lngE7": -1049808333,
+              "timestamp": "2026-03-09T14:33:00.000Z"
+            },
+            {
+              "latE7": 396984000,
+              "lngE7": -1049713667,
+              "timestamp": "2026-03-09T14:36:00.000Z"
+            }
+          ]
+        },
+        "distance": 9800
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000,
+          "placeId": "ChIJclnt0000000000000000003",
+          "address": "2199 S University Blvd, Denver, CO 80208, USA",
+          "name": "University of Denver",
+          "semanticType": "TYPE_UNKNOWN",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-09T14:54:00.000Z",
+          "endTimestamp": "2026-03-09T17:00:00.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    },
+    {
+      "activitySegment": {
+        "startLocation": {
+          "latitudeE7": 396780000,
+          "longitudeE7": -1049619000
+        },
+        "endLocation": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000
+        },
+        "duration": {
+          "startTimestamp": "2026-03-09T17:00:00.000Z",
+          "endTimestamp": "2026-03-09T17:24:00.000Z"
+        },
+        "activityType": "IN_PASSENGER_VEHICLE",
+        "confidence": "HIGH",
+        "simplifiedRawPath": {
+          "points": [
+            {
+              "latE7": 397004000,
+              "lngE7": -1049713667,
+              "timestamp": "2026-03-09T17:03:00.000Z"
+            },
+            {
+              "latE7": 397188000,
+              "lngE7": -1049808333,
+              "timestamp": "2026-03-09T17:06:00.000Z"
+            }
+          ]
+        },
+        "distance": 9900
+      }
+    },
+    {
+      "placeVisit": {
+        "location": {
+          "latitudeE7": 397392000,
+          "longitudeE7": -1049903000,
+          "placeId": "ChIJhome0000000000000000001",
+          "address": "200 E Colfax Ave, Denver, CO 80203, USA",
+          "name": "Colorado State Capitol",
+          "semanticType": "TYPE_HOME",
+          "locationConfidence": 90.1
+        },
+        "duration": {
+          "startTimestamp": "2026-03-09T17:24:00.000Z",
+          "endTimestamp": "2026-03-10T05:59:24.000Z"
+        },
+        "placeConfidence": "HIGH_CONFIDENCE",
+        "visitConfidence": 95
+      }
+    }
+  ]
+}
