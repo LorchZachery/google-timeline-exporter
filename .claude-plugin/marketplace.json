@@ -11,7 +11,7 @@
     {
       "name": "google-timeline-exporter",
       "source": "./",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Convert Google Maps Timeline exports (Android, iPhone, old Takeout) to GPX, KML, GeoJSON, CSV and Excel, list places and trips, and build a mileage log with the IRS rate for each drive date."
     }
   ]
