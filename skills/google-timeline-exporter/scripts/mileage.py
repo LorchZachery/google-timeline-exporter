@@ -131,11 +131,20 @@ def build(a):
     modes = parse_modes(a.mode or ["driving,motorcycling"])
     all_trips = len(tl.trips)
     first, last = tl.first_last()
+    unknown = [] if "unknown" in modes else [
+        t for t in tl.trips if t.mode == "unknown" and (t.distance_m or 0) >= 1000 and t.start is not None
+        and (after is None or local(t.start, tz).date() >= after)
+        and (before is None or local(t.start, tz).date() <= before)]
     tl.filter(after, before, modes, tz)
     trips, merged = _join_stops(tl.trips, a.join_stops)
     unit_m = MI if a.unit == "mi" else 1000.0
     min_m = (a.min_miles or 0) * (MI if a.unit == "mi" else 1000)
     rows, warnings = [], list(tl.warnings) + tl.item_warnings()
+    if unknown:
+        far = sum(t.distance_m or 0 for t in unknown) / unit_m
+        warnings.append(f"{plural(len(unknown), 'trip')} ({far:,.1f} {a.unit}) had no travel mode in Google's data and "
+                        "were left out, so the log can be short some drives. To add them: "
+                        "--mode driving,motorcycling,unknown, then delete the rows that weren't drives.")
     skipped_short = skipped_weekend = 0
     index = _VisitIndex(tl.visits)
     for t in trips:
@@ -317,4 +326,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

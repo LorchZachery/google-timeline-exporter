@@ -153,7 +153,7 @@ def to_markdown(r, unit):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("inputs", nargs="+", help="Timeline.json, location-history.json, Records.json, Semantic Location "
+    ap.add_argument("inputs", nargs="*", help="Timeline.json, location-history.json, Records.json, Semantic Location "
                                               "History files, a Takeout .zip, or a folder")
     ap.add_argument("--from", dest="after", help="only from this date (YYYY-MM-DD)")
     ap.add_argument("--until", dest="before", help="only up to this date (YYYY-MM-DD, inclusive)")
@@ -164,6 +164,9 @@ def main(argv=None):
     ap.add_argument("--tz", help="show times in this time zone (default: the offset Google recorded)")
     ap.add_argument("--json", action="store_true", help="print JSON instead of markdown")
     a = ap.parse_args(argv)
+    if not a.inputs:
+        import find_files
+        return find_files.main(["--json"] if a.json else [])
     try:
         r = build(a)
     except TimelineError as e:
@@ -177,4 +180,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

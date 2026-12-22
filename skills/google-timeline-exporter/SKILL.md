@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library. Works offline; no account, no upload, no API key.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Google Timeline Exporter
@@ -29,7 +29,9 @@ Since 2024 Timeline lives on the phone, so Google Takeout and the desktop site n
 
 ## Running the scripts
 
-Scripts are in `scripts/` next to this file and need only Python 3.9+. Every script has `--help`, prints a markdown report by default and JSON with `--json`. Exit code 0 is success; 1 is bad input (the message says why); 2 is a mistyped option.
+Scripts are in `scripts/` next to this file and need only Python 3.9+. Every script has `--help`, prints a markdown report by default and JSON with `--json`. Exit code 0 is success; 1 is bad input (the message says why); 2 is a mistyped option. On Windows, use `py` (or `python`) if `python3` isn't found.
+
+**The user didn't say where the file is?** Don't ask for a path. Run `info.py` with no file (or `find_files.py`, with a folder to look in another place): it lists the likely files in Downloads, Desktop and Documents, newest first, with the next command. Name the one you are about to use, so the user can say if it's the wrong one. It reads only file names and the names inside zips.
 
 Inputs: any of the four formats, a Takeout `.zip`, a folder, or several files at once (they are merged and duplicates removed). Common options: `--from YYYY-MM-DD`, `--until YYYY-MM-DD`, `--unit mi|km`, `--tz America/Chicago` (new phone exports carry the local offset Google recorded; old Takeout Records and Semantic files are UTC, so always pass `--tz` for those, and info.py warns when it is needed), `--names places.csv` (the user's own names for places: columns `name` plus `place_id`, or `name`, `lat`, `lon`).
 

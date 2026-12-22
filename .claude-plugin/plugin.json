@@ -1,6 +1,6 @@
 {
   "name": "google-timeline-exporter",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Google Maps Timeline exporter: convert Timeline.json (Android), location-history.json (iPhone) and old Takeout Location History to GPX, KML, GeoJSON, CSV and Excel, see trips and places in Google Earth or My Maps, and build an IRS mileage log from your drives. Tested Python scripts, offline.",
   "author": {
     "name": "Lorch Labs LLC",
